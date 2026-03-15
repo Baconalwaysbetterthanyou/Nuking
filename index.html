@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POST Requests Practice - JSONPlaceholder CRUD</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 POST Request Practice Lab</h1>
+            <p>Practice CRUD operations with JSONPlaceholder API</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="create">CREATE Post</button>
+            <button class="tab-btn" data-tab="user">CREATE User</button>
+            <button class="tab-btn" data-tab="comment">CREATE Comment</button>
+            <button class="tab-btn" data-tab="profile">👤 Profile</button>
+            <button class="tab-btn" data-tab="manage">MANAGE Data</button>
+        </div>
+
+        <!-- CREATE POST TAB -->
+        <div id="create" class="tab-content active">
+            <div class="form-section">
+                <h2>✨ Create New Post</h2>
+                <form id="postForm">
+                    <div class="form-group">
+                        <label for="postTitle">Post Title</label>
+                        <input type="text" id="postTitle" placeholder="Enter an awesome title..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="postBody">Post Content</label>
+                        <textarea id="postBody" placeholder="Share your thoughts..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="postUserId">User ID</label>
+                        <select id="postUserId">
+                            <option value="1">User 1 (Leanne Graham)</option>
+                            <option value="2">User 2 (Ervin Howell)</option>
+                            <option value="3">User 3 (Clementine Bauch)</option>
+                            <option value="4">User 4 (Patricia Lebsack)</option>
+                            <option value="5">User 5 (Chelsey Dietrich)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="postAttachment">📎 Attachment (Image)</label>
+                        <input type="file" id="postAttachment" accept="image/*" onchange="previewFile(this)">
+                        <div id="fileInfo" class="file-info">
+                            <small>Select an image to preview</small>
+                        </div>
+                        <div id="filePreview" class="file-preview" style="display: none;">
+                            <img id="previewImg" src="" alt="Preview" style="max-width: 100%; max-height: 200px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.15);">
+                            <div class="file-actions">
+                                <button type="button" onclick="clearFile()" class="btn btn-small btn-danger">🗑️ Remove</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="postTags">🏷️ Tags (comma-separated)</label>
+                        <input type="text" id="postTags" placeholder="javascript, api, tutorial">
+                        <div id="tagSuggestions" class="tag-suggestions"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="postPriority"> 🚀 High Priority
+                        </label>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="postCategory">📁 Category</label>
+                            <select id="postCategory">
+                                <option value="">Select Category</option>
+                                <option value="technology">Technology</option>
+                                <option value="tutorial">Tutorial</option>
+                                <option value="announcement">Announcement</option>
+                                <option value="discussion">Discussion</option>
+                                <option value="showcase">Showcase</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="postMood">😊 Mood</label>
+                            <select id="postMood">
+                                <option value="">Select Mood</option>
+                                <option value="excited">🤩 Excited</option>
+                                <option value="happy">😊 Happy</option>
+                                <option value="neutral">😐 Neutral</option>
+                                <option value="frustrated">😤 Frustrated</option>
+                                <option value="curious">🤔 Curious</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-text">Create Post</span>
+                        <span class="btn-loader" style="display: none;">Creating...</span>
+                    </button>
+                </form>
+            </div>
+
+            <div class="theme-examples">
+                <h3>🎯 Quick Examples</h3>
+                <div class="example-buttons">
+                    <button onclick="fillExample('pokemon')" class="btn btn-secondary">🔴 Pokemon Post</button>
+                    <button onclick="fillExample('recipe')" class="btn btn-secondary">🍪 Recipe Post</button>
+                    <button onclick="fillExample('travel')" class="btn btn-secondary">✈️ Travel Post</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CREATE USER TAB -->
+        <div id="user" class="tab-content">
+            <div class="form-section">
+                <h2>👤 Create New User</h2>
+                <form id="userForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="userName">Full Name</label>
+                            <input type="text" id="userName" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="userUsername">Username</label>
+                            <input type="text" id="userUsername" placeholder="johndoe" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="userEmail">Email</label>
+                            <input type="email" id="userEmail" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="userPhone">Phone</label>
+                            <input type="tel" id="userPhone" placeholder="555-1234">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="userWebsite">Website</label>
+                        <input type="url" id="userWebsite" placeholder="https://johndoe.com">
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-text">Create User</span>
+                        <span class="btn-loader" style="display: none;">Creating...</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- CREATE COMMENT TAB -->
+        <div id="comment" class="tab-content">
+            <div class="form-section">
+                <h2>💬 Add Comment to Post</h2>
+                <form id="commentForm">
+                    <div class="form-group">
+                        <label for="commentPostId">Post ID</label>
+                        <input type="number" id="commentPostId" value="1" min="1" max="100" required>
+                        <small>Choose a post ID (1-100) to comment on</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="commentName">Your Name</label>
+                        <input type="text" id="commentName" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="commentEmail">Your Email</label>
+                        <input type="email" id="commentEmail" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="commentBody">Comment</label>
+                        <textarea id="commentBody" placeholder="Share your thoughts on this post..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-text">Add Comment</span>
+                        <span class="btn-loader" style="display: none;">Adding...</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- USER PROFILE TAB -->
+        <div id="profile" class="tab-content">
+            <div class="form-section">
+                <h2>👤 User Profile</h2>
+                <div class="profile-section">
+                    <div class="profile-avatar">
+                        <h3>📷 Profile Picture</h3>
+                        <div class="avatar-upload">
+                            <div class="current-avatar">
+                                <img id="userAvatar" src="" alt="Profile Picture" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid #dee2e6;">
+                                <div class="avatar-overlay">
+                                    <button onclick="document.getElementById('avatarInput').click()" class="btn btn-small">📷 Change</button>
+                                </div>
+                            </div>
+                            <input type="file" id="avatarInput" accept="image/*" onchange="updateAvatar(this)" style="display: none;">
+                        </div>
+                    </div>
+                    
+                    <div class="profile-info">
+                        <h3>📝 Profile Information</h3>
+                        <form id="profileForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="profileName">Display Name</label>
+                                    <input type="text" id="profileName" placeholder="Your display name" value="User 1">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profileBio">Bio</label>
+                                    <textarea id="profileBio" placeholder="Tell us about yourself..." rows="4">I'm a passionate developer who loves building web applications and learning new technologies.</textarea>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="profileLocation">Location</label>
+                                    <input type="text" id="profileLocation" placeholder="Your location" value="San Francisco, CA">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profileWebsite">Website</label>
+                                    <input type="url" id="profileWebsite" placeholder="https://yourwebsite.com" value="https://jsonplaceholder.typicode.com">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="profileSkills">Skills</label>
+                                    <input type="text" id="profileSkills" placeholder="JavaScript, React, Node.js..." value="JavaScript, React, API Integration">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profileStatus">Status</label>
+                                    <select id="profileStatus">
+                                        <option value="available">🟢 Available for work</option>
+                                        <option value="busy">🔴 Busy</option>
+                                        <option value="away">🟡 Away</option>
+                                        <option value="offline">⚫ Offline</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">💾 Save Profile</button>
+                                <button type="button" onclick="resetProfile()" class="btn btn-secondary">🔄 Reset</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MANAGE DATA TAB -->
+        <div id="manage" class="tab-content">
+            <div class="form-section">
+                <h2>🔧 Update & Delete Operations</h2>
+
+                <div class="operation-section">
+                    <h3>✏️ Update Existing Post</h3>
+                    <form id="updateForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="updateId">Post ID to Update</label>
+                                <input type="number" id="updateId" value="1" min="1" max="100" required>
+                            </div>
+                            <div class="form-group">
+                                <button type="button" onclick="loadPostForUpdate()" class="btn btn-secondary">Load Post</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateTitle">Updated Title</label>
+                            <input type="text" id="updateTitle" placeholder="New title..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateBody">Updated Content</label>
+                            <textarea id="updateBody" placeholder="Updated content..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-warning">
+                            <span class="btn-text">Update Post</span>
+                            <span class="btn-loader" style="display: none;">Updating...</span>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="operation-section">
+                    <h3>🗑️ Delete Operations</h3>
+                    <div class="delete-controls">
+                        <div class="delete-group">
+                            <h4>Delete Post</h4>
+                            <input type="number" id="deleteId" value="1" min="1" max="100" placeholder="Post ID">
+                            <button onclick="deletePost()" class="btn btn-danger">
+                                <span class="btn-text">Delete Post</span>
+                                <span class="btn-loader" style="display: none;">Deleting...</span>
+                            </button>
+                        </div>
+                        
+                        <div class="delete-group">
+                            <h4>Delete User</h4>
+                            <button onclick="deleteUser()" class="btn btn-danger">
+                                <span class="btn-text">Delete User</span>
+                            </button>
+                            <small>Enter User ID when prompted (1-10)</small>
+                        </div>
+                        
+                        <div class="delete-group">
+                            <h4>Delete Comment</h4>
+                            <button onclick="deleteComment()" class="btn btn-danger">
+                                <span class="btn-text">Delete Comment</span>
+                            </button>
+                            <small>Enter Comment ID when prompted (501-600)</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULTS SECTION -->
+        <div class="results-section">
+            <div class="results-header">
+                <h2>📋 Results</h2>
+                <div class="results-actions">
+                    <button onclick="clearResults()" class="btn btn-outline">Clear</button>
+                    <button onclick="exportResults()" class="btn btn-secondary">📥 Export</button>
+                </div>
+            </div>
+            <div id="results" class="results-content">
+                <p class="placeholder">Results will appear here when you perform operations...</p>
+            </div>
+        </div>
+
+        <!-- ADVANCED FEATURES PANEL -->
+        <div class="advanced-panel">
+            <h3>🚀 Advanced Features</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>📊 Real-time Stats</h4>
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-label">Posts Created:</span>
+                            <span class="stat-value" id="postCount">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Users Created:</span>
+                            <span class="stat-value" id="userCount">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Comments Added:</span>
+                            <span class="stat-value" id="commentCount">0</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>💾 Auto-save Status</h4>
+                    <div class="auto-save">
+                        <div class="save-indicator" id="saveIndicator">
+                            <span class="status-dot" id="statusDot"></span>
+                            <span class="status-text" id="statusText">Ready</span>
+                        </div>
+                        <div class="draft-info">
+                            <small>Draft saved: <span id="draftTime">Never</span></small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🔍 Search & Filter</h4>
+                    <div class="search-controls">
+                        <input type="text" id="searchInput" placeholder="Search results..." onkeyup="filterResults()">
+                        <select id="filterType" onchange="filterResults()">
+                            <option value="all">All Types</option>
+                            <option value="POST">POST</option>
+                            <option value="GET">GET</option>
+                            <option value="PUT">PUT</option>
+                            <option value="DELETE">DELETE</option>
+                        </select>
+                        <button onclick="searchPosts()" class="btn btn-secondary">🔍 Search Posts</button>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <h4>📝 Created Posts</h4>
+                    <div class="posts-list" id="createdPostsList">
+                        <p class="placeholder">No posts created yet</p>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <h4>⚡ Batch Operations</h4>
+                    <div class="batch-controls">
+                        <button onclick="runBatchTest()" class="btn btn-secondary">🧪 Test All APIs</button>
+                        <button onclick="clearAllData()" class="btn btn-danger">🗑️ Clear All</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NETWORK LOG -->
+        <div class="network-log">
+            <h3>🌐 Network Activity</h3>
+            <div id="networkLog" class="log-content">
+                <p class="placeholder">Network requests will be logged here...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
